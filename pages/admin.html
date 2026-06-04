@@ -9,24 +9,31 @@
     <link rel="stylesheet" href="../css/reading.css">
     <link rel="stylesheet" href="../css/cursor.css">
     <link rel="stylesheet" href="../css/context-menu.css">
+    <link rel="stylesheet" href="../css/page-polish.css">
+    <link rel="stylesheet" href="../css/mobile.css">
 </head>
-<body class="page-free">
+<body class="page-free" data-page="admin-futuro">
     <div class="noise" aria-hidden="true"></div>
     <div class="vinheta" aria-hidden="true"></div>
-
-    <main class="destaque" style="min-height:100vh; display:grid; place-items:center; padding:8%;">
-        <section class="secao-revelavel" style="max-width:760px;">
-            <p class="etiqueta">PAINEL FUTURO</p>
-            <h1 style="color:var(--sangue); font-size:clamp(2rem,7vw,4rem);">Admin do Caixão</h1>
-            <p style="color:var(--texto-fraco); margin-top:18px;">Área reservada para quando o banco de dados for conectado. Aqui futuramente serão cadastrados projetos, personagens, textos e relíquias.</p>
-            <a class="botao-sangue" href="inicio.html">Voltar ao início</a>
+    <main class="admin-console">
+        <section class="admin-console-inner secao-revelavel">
+            <p class="etiqueta">PAINEL FUTURO / BANCO PREPARADO</p>
+            <h1 class="page-hero-title" style="color:var(--sangue);">Admin do Caixão</h1>
+            <p class="page-hero-text">Área reservada para quando o banco de dados for conectado. Aqui futuramente serão cadastrados projetos, personagens, textos, relíquias e páginas de criação.</p>
+            <div class="db-grid">
+                <article class="db-card"><h3>projects</h3><p>Projetos principais como Dual Souls, Corações do Outro Lado e futuros mundos.</p></article>
+                <article class="db-card"><h3>characters</h3><p>Personagens solo, RPG, universos, tags, imagens e fichas públicas.</p></article>
+                <article class="db-card"><h3>texts</h3><p>Contos, livros, documentos, páginas narrativas e modo leitura.</p></article>
+            </div>
+            <a class="blood-button" href="inicio.html">Voltar ao início</a>
         </section>
     </main>
-
     <script src="../js/main.js"></script>
     <script src="../js/cursor.js"></script>
     <script src="../js/protection.js"></script>
     <script src="../js/context-menu.js"></script>
     <script src="../js/reveal.js"></script>
+    <script src="../js/page-flow.js"></script>
+    <script src="../js/mobile.js"></script>
 </body>
 </html>

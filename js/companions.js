@@ -1,4 +1,4 @@
-// companions.js — Sistema de Companheiras das Criações
+// companions.js — Sistema da Lumi nas páginas de criação
 
 (function () {
     const CONFIG = {
@@ -14,20 +14,6 @@
                 hangOne: 'lumi_hang_one_point.png',
                 hangTwo: 'lumi_hang_two_hands.png',
                 sitting: 'lumi_sitting.png'
-            }
-        },
-        sunny: {
-            name: 'Sunny',
-            icon: '☀️',
-            basePath: '../assets/companions/sunny/chibi/',
-            sprites: {
-                idle: 'sunny_idle.png',
-                fly1: 'sunny_fly_01.png',
-                fly2: 'sunny_fly_02.png',
-                fly3: 'sunny_fly_03.png',
-                hangOne: 'sunny_hang_one_point.png',
-                hangTwo: 'sunny_hang_two_hands.png',
-                sitting: 'sunny_sitting.png'
             }
         }
     };
@@ -58,33 +44,9 @@
                 'Pausa detectada. Às vezes o arquivo também precisa respirar.',
                 'Eu posso esperar. Criações boas não precisam correr.',
                 'Silêncio confortável. Bem melhor que o limbo do caixão.'
-            ]
-        },
-        sunny: {
-            entrada: [
-                'Página verificada. Condições de exploração aceitáveis.',
-                'Inspeção inicial concluída. Nenhum colapso visual detectado.',
-                'Rota estável. Pode prosseguir.'
             ],
-            clique: [
-                'Anotado. Continuo monitorando.',
-                'Interação registrada com sucesso.',
-                'Se aparecer bug, eu vejo primeiro.'
-            ],
-            scroll: [
-                'Profundidade atualizada.',
-                'Nova seção analisada.',
-                'Fluxo de leitura continua estável.'
-            ],
-            card: [
-                'Elemento interativo detectado.',
-                'Esse item possui relevância estrutural.',
-                'Sugestão: observar antes de abrir.'
-            ],
-            parado: [
-                'Sem movimento por alguns segundos. Continuo em prontidão.',
-                'Modo vigília ativado.',
-                'A página está quieta. Quietude também é dado.'
+            personagens: [
+                'Galeria de personagens aberta. Algumas dessas almas já têm forma; outras ainda estão acordando.'
             ]
         }
     };
@@ -100,20 +62,28 @@
     let idleTimer = null;
     let bubbleTimer = null;
     let lastScrollMessage = 0;
+    let lastHoveredElement = null;
     let visible = true;
 
     function qs(selector, base = document) {
-        return base.querySelector(selector);
+        try {
+            return base.querySelector(selector);
+        } catch {
+            return null;
+        }
     }
 
     function qsa(selector, base = document) {
-        return Array.from(base.querySelectorAll(selector));
+        try {
+            return Array.from(base.querySelectorAll(selector));
+        } catch {
+            return [];
+        }
     }
 
     function paginaPermiteCompanheira() {
         return document.body.classList.contains('page-creation')
-            || document.body.dataset.companion === 'lumi'
-            || document.body.dataset.companion === 'sunny';
+            || document.body.dataset.companion === 'lumi';
     }
 
     function escolher(lista) {
@@ -122,8 +92,14 @@
     }
 
     function getDialogos(grupo) {
-        const bloco = dialogues[companion] || FALLBACK_DIALOGUES[companion] || FALLBACK_DIALOGUES.lumi;
+        const bloco = dialogues.lumi || FALLBACK_DIALOGUES.lumi;
         return bloco[grupo] || bloco.clique || [];
+    }
+
+    function getGrupoDaPagina() {
+        const pagina = document.body.dataset.page || document.body.dataset.creation || '';
+        if (pagina.includes('personagens')) return 'personagens';
+        return 'entrada';
     }
 
     function spritePath(nome) {
@@ -154,6 +130,7 @@
         const altura = root.offsetHeight || 160;
         const limiteX = Math.max(12, Math.min(x, window.innerWidth - largura - 12));
         const limiteY = Math.max(70, Math.min(y, window.innerHeight - altura - 18));
+
         root.classList.toggle('espelhada', Boolean(espelhar));
         root.classList.toggle('balao-direita', limiteX < 260);
 
@@ -161,7 +138,7 @@
     }
 
     function falar(mensagem, tempo = 4200) {
-        if (!bubble || !bubbleText || !mensagem) return;
+        if (!bubble || !bubbleText || !mensagem || !visible) return;
 
         bubbleText.textContent = mensagem;
         bubble.classList.add('ativo');
@@ -216,8 +193,7 @@
         const acoes = [acaoVoar, acaoSentar, acaoPendurarUmPonto, acaoPendurarDuasMaos, acaoIdle];
         escolher(acoes)();
 
-        const chanceFala = Math.random();
-        if (chanceFala > 0.55) falarGrupo('clique');
+        if (Math.random() > 0.55) falarGrupo('clique');
     }
 
     function iniciarCiclo() {
@@ -241,7 +217,7 @@
 
         root.innerHTML = `
             <div class="companion-bubble" role="status" aria-live="polite">
-                <button class="companion-close" type="button" aria-label="Ocultar companheira">×</button>
+                <button class="companion-close" type="button" aria-label="Ocultar Lumi">×</button>
                 <span class="companion-name">${cfg.icon} ${cfg.name}</span>
                 <span class="companion-text"></span>
             </div>
@@ -281,23 +257,26 @@
             visible = !visible;
             root.classList.toggle('escondida', !visible);
             if (visible) {
-                falarGrupo('clique', 3800);
+                falar('Voltei. Prometo não deixar as fichas fugirem.', 3800);
                 executarAcaoAleatoria();
             }
         });
     }
 
     function observarInteracoes() {
-        const seletor = '.creation-card, .card, [data-relic], [data-companion-comment], .projeto-bloco, .lore-card';
+        const seletor = '.creation-card, .card, [data-relic], [data-companion-comment], .projeto-bloco, .lore-card, .character-card, .character-note';
 
-        qsa(seletor).forEach((elemento) => {
-            elemento.addEventListener('mouseenter', () => {
-                if (!visible) return;
-                const frase = elemento.dataset.companionComment;
-                acaoVoar();
-                falar(frase || escolher(getDialogos('card')), 3600);
-                reiniciarTimerParado();
-            });
+        document.addEventListener('mouseover', (event) => {
+            if (!visible) return;
+
+            const elemento = event.target.closest ? event.target.closest(seletor) : null;
+            if (!elemento || elemento === lastHoveredElement) return;
+
+            lastHoveredElement = elemento;
+            const frase = elemento.dataset.companionComment;
+            acaoVoar();
+            falar(frase || escolher(getDialogos('card')), 3800);
+            reiniciarTimerParado();
         });
 
         document.addEventListener('scroll', () => {
@@ -309,12 +288,19 @@
 
             const porcentagem = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             if (porcentagem > 0.18) {
-                falarGrupo('scroll', 3200);
+                falarGrupo('scroll', 3400);
             }
         }, { passive: true });
 
         document.addEventListener('mousemove', reiniciarTimerParado, { passive: true });
         document.addEventListener('click', reiniciarTimerParado, { passive: true });
+
+        window.addEventListener('lumi:comment', (event) => {
+            const texto = event.detail && event.detail.text;
+            if (!texto) return;
+            acaoVoar();
+            falar(texto, 4200);
+        });
     }
 
     async function carregarDialogos() {
@@ -323,7 +309,7 @@
             if (!resposta.ok) return;
             const json = await resposta.json();
             dialogues = Object.assign({}, FALLBACK_DIALOGUES, json);
-        } catch (erro) {
+        } catch {
             dialogues = FALLBACK_DIALOGUES;
         }
     }
@@ -331,9 +317,8 @@
     async function iniciarCompanheira() {
         if (!paginaPermiteCompanheira()) return;
 
-        companion = document.body.dataset.companion || 'lumi';
-        if (!CONFIG[companion]) companion = 'lumi';
-        cfg = CONFIG[companion];
+        companion = 'lumi';
+        cfg = CONFIG.lumi;
 
         await carregarDialogos();
         criarElemento();
@@ -342,7 +327,8 @@
 
         requestAnimationFrame(() => {
             root.classList.add('ativo');
-            falarGrupo('entrada', 5200);
+            const grupo = getGrupoDaPagina();
+            falarGrupo(grupo === 'personagens' ? 'personagens' : 'entrada', 5400);
         });
 
         iniciarCiclo();

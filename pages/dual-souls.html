@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Página de Dual Souls dentro do Contos do Caixão.">
     <title>Dual Souls | Contos do Caixão</title>
-
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/creation.css">
@@ -14,88 +13,96 @@
     <link rel="stylesheet" href="../css/context-menu.css">
     <link rel="stylesheet" href="../css/interactions.css">
     <link rel="stylesheet" href="../css/reading.css">
+    <link rel="stylesheet" href="../css/page-polish.css">
     <link rel="stylesheet" href="../css/companions.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/mobile.css">
 </head>
 <body class="page-creation page-reading" data-page="dual-souls" data-companion="lumi" data-creation="dual-souls">
     <canvas id="sangueEscuridaoCanvas" aria-hidden="true"></canvas>
     <div class="noise" aria-hidden="true"></div>
     <div class="vinheta" aria-hidden="true"></div>
-
     <header class="cabecalho">
         <a class="logo" href="../index.html" aria-label="Voltar para a capa">
             <span class="logo-simbolo">⚰</span>
             <span>Contos do Caixão</span>
         </a>
-
-        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-
+        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="menu" aria-label="Navegação principal">
             <a href="inicio.html">Início</a>
-            <a href="#essencia">Essência</a>
-            <a href="#sistemas">Sistemas</a>
-            <a href="#inferno">Inferno de Sinakra</a>
+            <a href="personagens.html">Personagens</a>
+            <a href="dual-souls.html">Dual Souls</a>
+            <a href="coracoes-do-outro-lado.html">Corações</a>
             <a href="lumi-sunny.html">Lumi & Sunny</a>
         </nav>
     </header>
-
-    <main>
+    <main class="page-shell">
         <section class="creation-hero secao-revelavel">
+            <div class="page-glyph" aria-hidden="true">DS</div>
             <div class="creation-hero-inner">
-                <p class="creation-kicker">JOGO / MUNDO INTERATIVO</p>
+                <p class="creation-kicker">JOGO / ALTHERIS / ARQUIVO OCULTO</p>
                 <h1>Dual Souls</h1>
-                <p class="creation-description">Um projeto de jogo e universo onde identidade, avatar, magia, arquivos escondidos e entidades presas se encontram em uma camada cada vez mais profunda de Altheris.</p>
+                <p class="creation-description">Um universo de jogo onde avatar, alma, magia, arquivos escondidos e entidades presas se encontram. Aqui, criar um corpo não é só customização: é abrir uma brecha para entrar em Altheris.</p>
                 <div class="creation-actions">
-                    <a class="creation-action" href="#essencia">Entrar na criação</a>
-                    <a class="creation-action" href="#sistemas">Ver sistemas</a>
+                    <a class="creation-action" href="#forjador">Forjador</a>
+                    <a class="creation-action" href="#altheris">Altheris</a>
+                    <a class="creation-action" href="#sinakra">Sinakra</a>
                 </div>
             </div>
         </section>
 
-        <section class="creation-section secao-revelavel" id="essencia">
-            <p class="creation-kicker">ESSÊNCIA</p>
-            <h2>Um mundo que responde ao jogador</h2>
-            <p class="creation-text">Em Dual Souls, o protagonista deixou de ser apenas um personagem fixo: ele passa a ser o avatar criado pelo próprio jogador, um corpo forjado para entrar em Altheris. Essa escolha transforma criação de personagem em parte da narrativa, conectando identidade, presença e mistério.</p>
-
-            <div class="creation-grid">
-                <article class="creation-card" data-companion-comment="O Forjador é uma das partes mais importantes daqui. É onde o jogador começa a virar presença dentro do mundo.">
-                    <h3>Forjador de Personagens</h3>
-                    <p>Uma tela ritualística de criação de corpo, com plataforma central, runas, forja, lava, ouro e rachaduras roxas.</p>
-                </article>
-
-                <article class="creation-card" data-companion-comment="Esse ponto conecta mecânica com lore. Gosto quando o sistema vira história.">
-                    <h3>Magia por Selos</h3>
-                    <p>O sistema mágico usa mãos, dedos e selos rituais, exigindo modelos e animações com atenção especial aos detalhes.</p>
-                </article>
-
-                <article class="creation-card" data-companion-comment="Sinakra não é só terror. Ele é regra, prisão e ameaça estrutural.">
-                    <h3>Camada Creepypasta</h3>
-                    <p>O horror aparece quando o jogador mexe nos arquivos e abre uma brecha para presenças presas perceberem sua existência.</p>
-                </article>
+        <section class="section-split" id="forjador">
+            <div class="split-copy secao-revelavel">
+                <p class="creation-kicker">SISTEMA CENTRAL</p>
+                <h2>Forjador de Personagens</h2>
+                <p class="lead">A segunda tela do jogo é uma sala escura com forja, lava, plataforma rúnica, ouro e rachaduras roxas. O jogador cria o corpo do avatar antes de entender completamente o que esse corpo significa.</p>
+                <div class="split-actions"><a class="blood-button" href="#sistemas">Ver sistemas</a><a class="ghost-button" href="personagens.html">Ver personagens</a></div>
             </div>
+            <aside class="split-panel secao-revelavel" data-companion-comment="Essa sala é quase um ritual de nascimento. Não é só menu, é narrativa disfarçada de sistema.">
+                <h3 class="panel-title">Elementos da forja</h3>
+                <div class="stat-grid">
+                    <div class="stat-tomb"><span>Base</span><strong>Corpo 3D</strong></div>
+                    <div class="stat-tomb"><span>Assinatura</span><strong>Roxo</strong></div>
+                    <div class="stat-tomb"><span>Metal</span><strong>Ouro</strong></div>
+                    <div class="stat-tomb"><span>Foco</span><strong>Mãos</strong></div>
+                </div>
+            </aside>
         </section>
 
         <section class="creation-section alt secao-revelavel" id="sistemas">
-            <p class="creation-kicker">SISTEMAS</p>
-            <h2>Estrutura jogável</h2>
-            <p class="creation-text">Dual Souls mistura exploração, combate, criação procedural, sistemas de magia, biomas e uma relação especial entre jogador, avatar e mundo. A ideia é que o jogo não seja apenas um cenário bonito, mas um lugar que cobra consequências.</p>
+            <p class="creation-kicker">MECÂNICAS VIVAS</p>
+            <h2>Sistemas que contam história</h2>
+            <p class="creation-text">Dual Souls mistura exploração, combate, criação procedural, biomas, magia por selos e uma relação especial entre jogador, avatar e mundo. As mãos são importantes porque os rituais usam dedos, gestos e selos.</p>
+            <div class="creation-grid">
+                <article class="creation-card" data-companion-comment="As mãos aqui são quase uma linguagem. Os dedos precisam existir de verdade para a magia funcionar visualmente."><h3>Selos com as mãos</h3><p>Magia baseada em gestos, dedos e liberações rituais.</p></article>
+                <article class="creation-card" data-companion-comment="O corpo do avatar começou como modelo, mas virou conceito narrativo."><h3>Avatar sem alma</h3><p>O personagem criado originalmente não possui alma própria: ela está presa em outro lugar.</p></article>
+                <article class="creation-card" data-companion-comment="O terror não pula na tela. Ele percebe que você mexeu onde não devia."><h3>Horror por arquivo</h3><p>A camada oculta só desperta quando o jogador começa a cavar os arquivos do jogo.</p></article>
+            </div>
         </section>
 
-        <section class="creation-section secao-revelavel" id="inferno">
+        <section class="section-split reverse" id="altheris">
+            <div class="split-copy secao-revelavel">
+                <p class="creation-kicker">MUNDO</p>
+                <h2>Altheris cobra um preço</h2>
+                <p class="lead">Altheris não é um mundo mágico fofo. É um lugar com consequências reais, forças antigas e sistemas que não existem só para serem bonitos. O mundo reage ao jogador porque o jogador invadiu uma estrutura maior que ele.</p>
+            </div>
+            <aside class="split-panel secao-revelavel">
+                <h3 class="panel-title">Camadas do projeto</h3>
+                <div class="timeline-rail">
+                    <div class="timeline-item"><strong>Jogo principal</strong><p>Introduz Altheris, o avatar e as regras do mundo.</p></div>
+                    <div class="timeline-item"><strong>Visual novels</strong><p>Exploram personagens individuais e pistas secretas.</p></div>
+                    <div class="timeline-item"><strong>Camada 2D oculta</strong><p>Leva o jogador para o terror dos arquivos e do Inferno de Sinakra.</p></div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="creation-section secao-revelavel" id="sinakra">
             <p class="creation-kicker">ARQUIVO OCULTO</p>
             <h2>O Inferno de Sinakra</h2>
-            <div class="creation-log" data-companion-comment="Essa parte é perigosa. Mesmo fora do caixão, existem arquivos que não gostam de ser abertos.">O Inferno de Sinakra não é religioso. É uma prisão de almas e presenças, ligada ao Elmeti da Treva. Quando o jogador abre uma brecha pelos arquivos, algo preso lá dentro pode perceber uma saída.</div>
+            <div class="creation-log" data-companion-comment="Essa parte é perigosa. Mesmo fora do caixão, existem arquivos que não gostam de ser abertos.">O Inferno de Sinakra não é religioso. É uma prisão de almas e presenças ligada ao Elmeti da Treva. Quando o jogador abre uma brecha pelos arquivos, as presenças presas percebem uma possível saída. Sinakra tenta expulsar o jogador para impedir que algo escape.</div>
         </section>
     </main>
-
-    <footer id="contato">
-        <p class="footer-chamada">Relíquia catalogada no Contos do Caixão.</p>
-        <p class="footer-links"><a href="inicio.html">Voltar ao início</a><span>|</span><a href="lumi-sunny.html">Lumi & Sunny</a></p>
-        <p>&copy; 2026 Jhonata. Dual Souls pertence ao arquivo vivo.</p>
-    </footer>
-
+    <footer><p class="footer-chamada">Relíquia catalogada no Contos do Caixão.</p><p class="footer-links"><a href="inicio.html">Voltar ao início</a><span>|</span><a href="personagens.html">Personagens</a></p><p>&copy; 2026 Jhonata. Dual Souls pertence ao arquivo vivo.</p></footer>
     <script src="../js/main.js"></script>
     <script src="../js/cursor.js"></script>
     <script src="../js/protection.js"></script>
@@ -103,6 +110,8 @@
     <script src="../js/reveal.js"></script>
     <script src="../js/canvas-effects.js"></script>
     <script src="../js/interactions.js"></script>
+    <script src="../js/page-flow.js"></script>
     <script src="../js/companions.js"></script>
+    <script src="../js/mobile.js"></script>
 </body>
 </html>

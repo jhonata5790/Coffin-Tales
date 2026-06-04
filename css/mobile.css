@@ -1,0 +1,617 @@
+/* css/mobile.css — v1.0 Adaptação Mobile
+   Camada final de correção para celulares/tablets.
+   Deve ser carregada depois dos outros CSS. */
+
+:root {
+    --mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --mobile-safe-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body.mobile-device {
+    min-height: calc(var(--vh, 1vh) * 100);
+    overscroll-behavior-y: contain;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+    touch-action: manipulation;
+}
+
+.mobile-only {
+    display: none !important;
+}
+
+.mobile-top-button {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + var(--mobile-safe-bottom));
+    z-index: 170;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(211, 47, 47, .48);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 25%, rgba(211, 47, 47, .32), transparent 48%),
+        rgba(5, 5, 5, .9);
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 0 22px rgba(211, 47, 47, .22), inset 0 0 18px rgba(0, 0, 0, .45);
+    opacity: 0;
+    transform: translateY(14px) scale(.92);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, border-color .22s ease;
+}
+
+.mobile-top-button.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.mobile-top-button:active {
+    transform: translateY(1px) scale(.96);
+    border-color: rgba(255, 48, 48, .85);
+}
+
+.touch-press {
+    transform: scale(.985) !important;
+    filter: brightness(1.12);
+}
+
+@media (max-width: 980px) {
+    .page-glyph {
+        opacity: .45;
+        right: -6%;
+        top: 10%;
+    }
+
+    .section-split,
+    .section-split.reverse {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 84px 6%;
+    }
+
+    .section-split.reverse .split-copy,
+    .section-split.reverse .split-panel {
+        order: initial;
+    }
+
+    .split-copy h1,
+    .page-hero-title {
+        font-size: clamp(2.65rem, 13vw, 5rem);
+    }
+
+    .split-copy h2 {
+        font-size: clamp(2rem, 10vw, 3.35rem);
+    }
+
+    .path-grid,
+    .world-grid,
+    .db-grid,
+    .identity-pair,
+    .cover-seals,
+    .dupla-transmissao {
+        grid-template-columns: 1fr;
+    }
+
+    .characters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .character-notes,
+    .character-modal-extra {
+        grid-template-columns: 1fr;
+    }
+
+    .characters-section-head {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .characters-lumi-note {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-only {
+        display: initial !important;
+    }
+
+    body::before {
+        opacity: .58;
+        background:
+            radial-gradient(circle at 50% 12%, rgba(211, 47, 47, .06), transparent 13rem),
+            radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(211, 47, 47, .04), transparent 12rem);
+    }
+
+    #sangueEscuridaoCanvas {
+        opacity: .42;
+    }
+
+    .noise {
+        opacity: .026;
+        background-size: 46px 46px;
+    }
+
+    .vinheta {
+        background: radial-gradient(circle at center, transparent 35%, rgba(0,0,0,.72) 100%);
+    }
+
+    .cabecalho {
+        top: 0;
+        padding: calc(12px + var(--mobile-safe-top)) 16px 12px;
+        gap: 12px;
+        background: rgba(3, 3, 3, .94);
+        backdrop-filter: blur(12px);
+    }
+
+    .cabecalho.is-scrolled-mobile {
+        padding-top: calc(8px + var(--mobile-safe-top));
+        padding-bottom: 8px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .42);
+    }
+
+    .logo {
+        min-width: 0;
+        max-width: calc(100vw - 92px);
+        font-size: 1.02rem;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .logo-simbolo {
+        flex: 0 0 auto;
+    }
+
+    .menu-botao {
+        flex: 0 0 auto;
+        display: block;
+        width: 46px;
+        height: 42px;
+        border-radius: 12px;
+        padding: 9px 10px;
+        background: rgba(9, 9, 9, .94);
+        box-shadow: inset 0 0 18px rgba(0, 0, 0, .35);
+    }
+
+    .menu {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: calc(66px + var(--mobile-safe-top));
+        width: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid rgba(211, 47, 47, .18);
+        border-radius: 18px;
+        background:
+            radial-gradient(circle at top left, rgba(211, 47, 47, .12), transparent 16rem),
+            rgba(4, 4, 4, .97);
+        box-shadow: 0 22px 70px rgba(0, 0, 0, .72), 0 0 28px rgba(211, 47, 47, .12);
+        opacity: 0;
+        transform: translateY(-10px) scale(.98);
+        pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .menu.ativo {
+        display: grid;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .menu a {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, .025);
+        text-align: center;
+        font-size: .82rem;
+    }
+
+    .menu a.is-active,
+    .menu a:active {
+        border-color: rgba(211, 47, 47, .5);
+        background: rgba(211, 47, 47, .11);
+        color: #fff;
+    }
+
+    .capa,
+    .cover-page,
+    .capa-ritualistica {
+        min-height: calc(var(--vh, 1vh) * 100);
+    }
+
+    .capa-conteudo,
+    .cover-card {
+        width: min(100%, calc(100vw - 28px));
+        padding: 26px 18px;
+        border-radius: 18px;
+    }
+
+    .capa-conteudo h1,
+    .cover-title {
+        font-size: clamp(2.4rem, 16vw, 4.3rem);
+        line-height: .92;
+        overflow-wrap: anywhere;
+    }
+
+    .cover-seals {
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .cover-choice-row,
+    .split-actions,
+    .characters-actions,
+    .botoes-caixao {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .botao-entrada,
+    .blood-button,
+    .ghost-button,
+    .character-action,
+    .botao-ritual,
+    .botao-sangue {
+        width: 100%;
+        min-height: 46px;
+        justify-content: center;
+        text-align: center;
+        padding: 13px 16px;
+    }
+
+    .hero,
+    .reliquias-container,
+    .destaque,
+    .transmissao-hero,
+    .dupla-transmissao,
+    .terminal-transmissao,
+    .characters-section,
+    .mesa-viva,
+    .admin-console {
+        padding: 66px 16px;
+    }
+
+    .section-split,
+    .section-split.reverse {
+        padding: 68px 16px;
+        gap: 24px;
+    }
+
+    .split-panel,
+    .archive-panel,
+    .limbo-panel,
+    .characters-panel,
+    .terminal-caixao,
+    .controles-caixao,
+    .mesa-viva-painel,
+    .painel-aliada,
+    .identity-card,
+    .admin-console-inner {
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .stat-grid,
+    .status-arquivo,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .path-card,
+    .world-card,
+    .db-card,
+    .character-card,
+    .character-note {
+        min-height: auto;
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .card:hover,
+    .path-card:hover,
+    .world-card:hover,
+    .db-card:hover,
+    .character-card:hover {
+        transform: none;
+    }
+
+    .characters-hero {
+        min-height: auto;
+        padding: 88px 16px 68px;
+        text-align: left;
+        place-items: start;
+    }
+
+    .characters-hero::before {
+        width: 360px;
+        height: 360px;
+        right: -140px;
+        top: 90px;
+    }
+
+    .characters-hero-bg {
+        opacity: .08;
+    }
+
+    .characters-hero h1 {
+        font-size: clamp(2.65rem, 16vw, 4.6rem);
+        letter-spacing: 1px;
+    }
+
+    .characters-description,
+    .characters-text,
+    .split-copy p,
+    .page-hero-text,
+    .subtitulo {
+        font-size: 1rem;
+    }
+
+    .characters-status {
+        grid-template-columns: 1fr;
+        margin-top: 26px;
+    }
+
+    .characters-toolbar {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .character-search-wrap {
+        min-width: 0;
+    }
+
+    .character-search {
+        min-height: 46px;
+        border-radius: 14px;
+        font-size: 1rem;
+    }
+
+    .character-filters {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding: 2px 0 10px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .character-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .character-filter {
+        flex: 0 0 auto;
+        min-height: 42px;
+        padding: 10px 14px;
+        white-space: nowrap;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .character-card::after {
+        font-size: 3.5rem;
+    }
+
+    .character-modal {
+        align-items: end;
+        padding: 10px;
+    }
+
+    .character-modal-card {
+        width: 100%;
+        max-height: calc(var(--vh, 1vh) * 88);
+        padding: 22px;
+        border-radius: 18px 18px 8px 8px;
+    }
+
+    .character-modal-top {
+        gap: 12px;
+    }
+
+    .character-modal-close {
+        width: 46px;
+        height: 46px;
+    }
+
+    .identity-avatar {
+        height: 210px;
+    }
+
+    .timeline-item {
+        padding: 16px 16px 16px 42px;
+    }
+
+    .timeline-rail::before {
+        left: 15px;
+    }
+
+    .timeline-item::before {
+        left: 9px;
+    }
+
+    .companion {
+        width: 92px;
+        min-height: 92px;
+    }
+
+    .companion-sprite-wrap {
+        width: 92px;
+        height: 92px;
+    }
+
+    .companion-sprite {
+        max-width: 108px;
+        max-height: 108px;
+    }
+
+    .companion-speech {
+        display: none;
+    }
+
+    .companion-toggle {
+        right: 16px;
+        bottom: calc(72px + var(--mobile-safe-bottom));
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu-caixao-contexto {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: calc(12px + var(--mobile-safe-bottom)) !important;
+        width: auto;
+        max-width: none;
+        border-radius: 18px;
+        transform: translateY(16px) scale(.98);
+    }
+
+    .menu-caixao-contexto.ativo {
+        transform: translateY(0) scale(1);
+    }
+
+    .menu-caixao-item {
+        min-height: 44px;
+        cursor: pointer;
+    }
+
+    .aviso-caixao {
+        bottom: calc(76px + var(--mobile-safe-bottom));
+        border-radius: 18px;
+        font-size: .84rem;
+    }
+
+    footer {
+        padding: 38px 16px calc(44px + var(--mobile-safe-bottom));
+    }
+}
+
+@media (max-width: 430px) {
+    .cabecalho {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .logo {
+        font-size: .94rem;
+    }
+
+    .section-split,
+    .section-split.reverse,
+    .hero,
+    .reliquias-container,
+    .destaque,
+    .characters-section,
+    .mesa-viva {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .split-panel,
+    .archive-panel,
+    .limbo-panel,
+    .characters-panel,
+    .terminal-caixao,
+    .controles-caixao,
+    .mesa-viva-painel,
+    .identity-card,
+    .card,
+    .path-card,
+    .world-card,
+    .db-card,
+    .character-card,
+    .character-note {
+        padding: 18px;
+    }
+
+    .etiqueta,
+    .characters-kicker {
+        letter-spacing: 2px;
+        font-size: .68rem;
+    }
+
+    .split-copy h1,
+    .page-hero-title,
+    .characters-hero h1 {
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .character-card h3 {
+        font-size: 1.38rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .logo span:last-child {
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .menu-botao {
+        width: 42px;
+        height: 40px;
+    }
+
+    .split-copy h1,
+    .page-hero-title,
+    .characters-hero h1 {
+        font-size: clamp(2.2rem, 15vw, 3.4rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce), (max-width: 760px) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

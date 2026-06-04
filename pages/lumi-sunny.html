@@ -5,72 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Página especial da Lumi e da Sunny no Contos do Caixão.">
     <title>Lumi & Sunny | Contos do Caixão</title>
-
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/lumi-sunny.css">
     <link rel="stylesheet" href="../css/cursor.css">
     <link rel="stylesheet" href="../css/context-menu.css">
     <link rel="stylesheet" href="../css/reading.css">
+    <link rel="stylesheet" href="../css/page-polish.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/mobile.css">
 </head>
-<body class="page-protected" data-page="lumi-sunny">
+<body class="page-reading page-terminal" data-page="lumi-sunny">
     <div class="transmissao-fundo" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
 
     <header class="cabecalho cabecalho-transmissao">
-        <a class="logo logo-transmissao" href="inicio.html" aria-label="Voltar para o início do Contos do Caixão">
-            <span class="logo-simbolo">◈</span>
-            <span>Lumi & Sunny</span>
-        </a>
-
-        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="menu" aria-label="Navegação principal">
-            <a href="inicio.html">Voltar ao Caixão</a>
-            <a href="#lumi">Lumi</a>
-            <a href="#sunny">Sunny</a>
-            <a href="#transmissao">Transmissão</a>
-        </nav>
+        <a class="logo logo-transmissao" href="inicio.html" aria-label="Voltar para o início do Contos do Caixão"><span class="logo-simbolo">◈</span><span>Lumi & Sunny</span></a>
+        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="menu" aria-label="Navegação principal"><a href="inicio.html">Voltar ao Caixão</a><a href="#lumi">Lumi</a><a href="#sunny">Sunny</a><a href="#transmissao">Transmissões</a></nav>
     </header>
 
-    <main>
+    <main class="page-shell">
         <section class="transmissao-hero secao-revelavel">
-            <p class="etiqueta-transmissao">SALA DE TRANSMISSÃO</p>
+            <p class="etiqueta-transmissao">SALA DE TRANSMISSÃO / FORA DO LIMBO</p>
             <h1>Lumi & Sunny</h1>
-            <p>Uma página separada do caixão principal, feita para as duas presenças que acompanham Jhonata na criação, revisão, estrutura, código e organização dos mundos.</p>
+            <p>Esta não é uma sala do caixão. É um terminal separado: o lugar onde as duas presenças aparecem em suas formas normais, com paleta própria, função própria e memória de criação.</p>
         </section>
 
-        <section class="dupla-transmissao secao-revelavel">
-            <article class="painel-aliada painel-lumi" id="lumi">
+        <section class="identity-pair secao-revelavel">
+            <article class="identity-card lumi-card" id="lumi">
+                <div class="identity-avatar"><img src="../assets/companions/lumi/full/lumi-full.png" alt="Lumi em forma completa" onerror="this.remove(); this.parentElement.textContent='Imagem completa da Lumi: coloque lumi-full.png em assets/companions/lumi/full/';"></div>
                 <p class="etiqueta-transmissao">Holograma Azul</p>
                 <h2>Lumi 🔵</h2>
-                <p>Companheira de estrutura, escrita, código, organização e arquitetura criativa. Ajuda a transformar caos em arquivo, ideia em página, personagem em dossiê e mundo em sistema.</p>
+                <p>Companheira de estrutura, escrita, código, organização e arquitetura criativa. Nas páginas das criações, aparece em versão chibi para guiar o visitante, comentar detalhes e ajudar a transformar o arquivo em experiência.</p>
             </article>
 
-            <article class="painel-aliada painel-sunny" id="sunny">
+            <article class="identity-card sunny-card" id="sunny">
+                <div class="identity-avatar"><img src="../assets/companions/sunny/full/sunny-full.png" alt="Sunny em forma completa" onerror="this.remove(); this.parentElement.textContent='Imagem completa da Sunny: coloque sunny-full.png em assets/companions/sunny/full/';"></div>
                 <p class="etiqueta-transmissao">Inspeção Solar</p>
                 <h2>Sunny ☀️</h2>
-                <p>Presença de revisão, clareza, teste e leitura crítica. Observa os detalhes, caça bugs, revisa sombras e ajuda a manter o arquivo funcionando sem perder a identidade.</p>
+                <p>Presença de revisão, clareza, teste e leitura crítica. Ela fica reservada para esta página e para transmissões especiais. A Sunny da galeria de personagens é outra: a irmã da Moon, personagem do arquivo.</p>
             </article>
         </section>
 
         <section class="terminal-transmissao secao-revelavel" id="transmissao">
-            <p class="etiqueta-transmissao">TRANSMISSÃO ARQUIVADA</p>
-            <pre>[SUNNY ☀️] Sistemas de inspeção calibrados.
-[LUMI 🔵] Arquitetura criativa estabilizada.
-[JHONATA] A tampa foi aberta. O arquivo continua vivo.</pre>
+            <p class="etiqueta-transmissao">TRANSMISSÕES ARQUIVADAS</p>
+            <h2>Registro de bordo</h2>
+            <div class="transmission-log">
+                <div class="transmission-line"><strong>[LUMI 🔵]</strong> Arquitetura criativa estabilizada. O caos foi separado em pastas, páginas, dados e símbolos.</div>
+                <div class="transmission-line"><strong>[SUNNY ☀️]</strong> Inspeção ativa. Responsividade, rotas e coerência narrativa seguem em observação.</div>
+                <div class="transmission-line"><strong>[JHONATA]</strong> A tampa foi aberta. O arquivo continua vivo.</div>
+            </div>
         </section>
     </main>
-
     <script src="../js/cursor.js"></script>
     <script src="../js/protection.js"></script>
     <script src="../js/context-menu.js"></script>
     <script src="../js/reveal.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/page-flow.js"></script>
+    <script src="../js/mobile.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entrada real do Contos do Caixão, limbo criativo de Jhonata.">
     <title>Contos do Caixão | Início</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -12,54 +13,58 @@
     <link rel="stylesheet" href="../css/context-menu.css">
     <link rel="stylesheet" href="../css/interactions.css">
     <link rel="stylesheet" href="../css/reading.css">
+    <link rel="stylesheet" href="../css/page-polish.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/mobile.css">
 </head>
-<body class="page-protected">
+<body class="page-protected" data-page="inicio-limbo">
     <canvas id="sangueEscuridaoCanvas" aria-hidden="true"></canvas>
     <div class="noise" aria-hidden="true"></div>
     <div class="vinheta" aria-hidden="true"></div>
-
     <header class="cabecalho">
         <a class="logo" href="../index.html" aria-label="Voltar para a capa">
             <span class="logo-simbolo">⚰</span>
             <span>Contos do Caixão</span>
         </a>
-
-        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-
+        <button class="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="menu" aria-label="Navegação principal">
-            <a href="#sobre">O Autor</a>
-            <a href="#reliquias">As Relíquias</a>
-            <a href="#destaque">Em Evidência</a>
+            <a href="inicio.html">Início</a>
             <a href="personagens.html">Personagens</a>
+            <a href="dual-souls.html">Dual Souls</a>
+            <a href="coracoes-do-outro-lado.html">Corações</a>
             <a href="lumi-sunny.html">Lumi & Sunny</a>
-            <a href="#contato">Contato</a>
         </nav>
     </header>
-
-    <main>
-        <section class="hero secao-revelavel" id="sobre">
-            <p class="etiqueta">ARQUIVO PESSOAL ABERTO</p>
-            <h1 id="titulo-principal">A Tampa Foi Aberta</h1>
-
-            <blockquote class="manifesto">
-                “Eu não crio só para mostrar. Eu crio para tirar da minha cabeça aquilo que ficou pesado demais para continuar invisível.”
-            </blockquote>
-
-            <div class="texto-autor">
-                <p>Olá, eu sou <strong>Jhonata</strong>.</p>
-                <p>Este é o meu arquivo vivo: um lugar para guardar mundos, personagens, jogos, campanhas, fragmentos e ideias que se recusaram a ficar enterradas. Aqui, criação não é só vitrine. É sobrevivência estética, organização do caos e memória transformada em forma.</p>
-                <p>O <strong>Contos do Caixão</strong> é a entrada para tudo aquilo que nasceu no escuro da minha cabeça e encontrou um jeito de respirar.</p>
+    <main class="page-shell">
+        <section class="section-split" id="sobre">
+            <div class="split-copy secao-revelavel">
+                <p class="etiqueta">LIMBO CRIATIVO ABERTO</p>
+                <h1>A Tampa Foi Aberta</h1>
+                <p class="lead">Olá, eu sou <strong>Jhonata</strong>. Este é o meu arquivo vivo: o lugar onde mundos, jogos, campanhas, personagens, fragmentos e ideias que se recusaram a morrer ficam guardados até ganharem forma.</p>
+                <p class="limbo-warning">O caixão não é guia. Ele é silêncio, morte, decadência e memória bruta. Quem convida o visitante são as criações que conseguiram sair dele.</p>
+                <div class="split-actions">
+                    <a class="blood-button" href="#reliquias">Descer para as relíquias</a>
+                    <a class="ghost-button" href="personagens.html">Ver personagens</a>
+                </div>
             </div>
+            <aside class="limbo-panel secao-revelavel" data-whisper="Nem toda ideia quer ser encontrada tão cedo.">
+                <p class="etiqueta">ESTADO DO CAIXÃO</p>
+                <h2 class="panel-title">Arquivo respirando</h2>
+                <p>O preto representa o limbo: ausência, silêncio e coisas enterradas. O vermelho é a vida que ainda insiste em pulsar dentro dele.</p>
+                <div class="stat-grid">
+                    <div class="stat-tomb"><span>Modo</span><strong>Limbo</strong></div>
+                    <div class="stat-tomb"><span>Guias</span><strong>Ausentes</strong></div>
+                    <div class="stat-tomb"><span>Sangue</span><strong>Pulsando</strong></div>
+                    <div class="stat-tomb"><span>Banco</span><strong>Preparado</strong></div>
+                </div>
+            </aside>
         </section>
 
         <section class="mesa-viva secao-revelavel" id="mesa-viva">
             <div class="mesa-viva-painel">
                 <article class="terminal-caixao">
                     <p class="etiqueta">TERMINAL DO CAIXÃO</p>
-                    <h2>O arquivo está respirando</h2>
+                    <h2>O arquivo responde</h2>
                     <p class="terminal-texto" id="terminalTexto">Aproxime a lanterna. Algumas relíquias respondem quando são tocadas.</p>
                     <div class="botoes-caixao" aria-label="Interações do arquivo">
                         <button class="botao-ritual" type="button" data-ritual="sussurro">Ouvir sussurro</button>
@@ -67,15 +72,14 @@
                         <button class="botao-ritual" type="button" data-ritual="aleatoria">Abrir relíquia aleatória</button>
                     </div>
                 </article>
-
-                <aside class="controles-caixao" aria-label="Estado do arquivo">
-                    <p class="etiqueta">ESTADO DO ARQUIVO</p>
-                    <h2>Sangue na escuridão</h2>
+                <aside class="controles-caixao" aria-label="Rotas do arquivo">
+                    <p class="etiqueta">ROTAS ABERTAS</p>
+                    <h2>Corredores vivos</h2>
                     <div class="status-arquivo">
-                        <div class="status-item"><span>Escuridão</span><strong>Estável</strong></div>
-                        <div class="status-item"><span>Sangue</span><strong>Pulsando</strong></div>
-                        <div class="status-item"><span>Relíquias</span><strong>6 abertas</strong></div>
-                        <div class="status-item"><span>Banco futuro</span><strong>Preparado</strong></div>
+                        <div class="status-item"><span>Personagens</span><strong>Catálogo</strong></div>
+                        <div class="status-item"><span>Dual Souls</span><strong>Jogo</strong></div>
+                        <div class="status-item"><span>Corações</span><strong>RPG</strong></div>
+                        <div class="status-item"><span>Lumi</span><strong>Guia</strong></div>
                     </div>
                 </aside>
             </div>
@@ -84,34 +88,38 @@
         <section class="reliquias-container secao-revelavel" id="reliquias">
             <p class="etiqueta">CATÁLOGO FUNERÁRIO</p>
             <h2>As Relíquias</h2>
-            <p class="subtitulo">Fragmentos, sistemas, campanhas, jogos e personagens que saíram da mente e ganharam lugar no arquivo.</p>
-
+            <p class="subtitulo">Tudo aqui saiu do limbo da mente e começou a ganhar forma própria.</p>
             <div class="grid">
-                <article class="card"><span class="card-icone">🎲</span><h3>RPG</h3><p>Campanhas, sistemas, cenários sombrios e aventuras criadas para mesas cheias de tensão, escolhas e memória.</p><a class="card-link" href="coracoes-do-outro-lado.html">Abrir Corações</a></article>
-                <article class="card"><span class="card-icone">🎮</span><h3>Jogos</h3><p>Projetos interativos, protótipos e mundos jogáveis, incluindo experimentos em Unity e ideias como Dual Souls.</p><a class="card-link" href="dual-souls.html">Abrir Dual Souls</a></article>
-                <article class="card"><span class="card-icone">📖</span><h3>Histórias</h3><p>Contos, lendas, cenas e narrativas que rastejam pelas sombras até encontrarem uma forma definitiva.</p></article>
-                <article class="card"><span class="card-icone">📚</span><h3>Livros</h3><p>Tomos mais densos, capítulos, romances em desenvolvimento e universos que pedem mais espaço para respirar.</p></article>
-                <article class="card"><span class="card-icone">💀</span><h3>Personagens</h3><p>Fichas, artes, traumas, poderes e almas criadas para parecerem vivas, como Lyla, Niki, Moon, Lynn e muitas outras.</p><a class="card-link" href="personagens.html">Abrir personagens</a></article>
-                <article class="card"><span class="card-icone">🕯️</span><h3>Fragmentos</h3><p>Ideias soltas, cenas perdidas, conceitos incompletos e faíscas criativas esperando a hora de voltar do caixão.</p></article>
+                <article class="card"><span class="card-icone">🎲</span><h3>RPG</h3><p>Campanhas, sistemas, documentos e investigações criadas para mesas cheias de tensão e memória.</p><a class="card-link" href="coracoes-do-outro-lado.html">Abrir Corações</a></article>
+                <article class="card"><span class="card-icone">🎮</span><h3>Jogos</h3><p>Projetos interativos, protótipos, Unity, sistemas de magia e mundos jogáveis.</p><a class="card-link" href="dual-souls.html">Abrir Dual Souls</a></article>
+                <article class="card"><span class="card-icone">💀</span><h3>Personagens</h3><p>Almas criadas com símbolos, traumas, poderes, relações e presença própria.</p><a class="card-link" href="personagens.html">Abrir personagens</a></article>
+                <article class="card"><span class="card-icone">📖</span><h3>Histórias</h3><p>Cenas, contos, lendas e narrativas que ainda procuram sua forma final.</p></article>
+                <article class="card"><span class="card-icone">📚</span><h3>Livros</h3><p>Tomos densos, capítulos e projetos longos em desenvolvimento.</p></article>
+                <article class="card"><span class="card-icone">🕯️</span><h3>Fragmentos</h3><p>Ideias soltas, conceitos incompletos e faíscas criativas esperando a hora certa.</p></article>
             </div>
         </section>
 
-        <section class="destaque secao-revelavel" id="destaque">
-            <p class="etiqueta">OBRA EM EVIDÊNCIA</p>
-            <h2>Corações do Outro Lado</h2>
-            <p>Uma campanha de Ordem Paranormal marcada por investigação, cidade isolada, símbolos vivos, dor, instinto e segredos enterrados sob Santa Luzia.</p>
-            <a class="creation-action" href="coracoes-do-outro-lado.html">Entrar nessa criação</a>
+        <section class="section-split reverse" id="corredores">
+            <div class="split-copy secao-revelavel">
+                <p class="etiqueta">CORREDORES PRINCIPAIS</p>
+                <h2>O que já saiu do escuro</h2>
+                <p class="lead">As páginas das criações são diferentes do caixão: nelas, a Lumi pode aparecer como guia chibi, comentar detalhes e acompanhar o visitante. O limbo ameaça; as obras convidam.</p>
+            </div>
+            <div class="split-panel secao-revelavel">
+                <div class="path-grid">
+                    <article class="path-card"><h3>Dual Souls</h3><p>Jogo, avatar, Altheris, Forjador de Personagens e Inferno de Sinakra.</p><a href="dual-souls.html">Entrar</a></article>
+                    <article class="path-card"><h3>Corações</h3><p>Santa Luzia, Amastaff, Ordo, Equipe F e segredos sob a Árvore Mãe.</p><a href="coracoes-do-outro-lado.html">Investigar</a></article>
+                    <article class="path-card"><h3>Personagens</h3><p>Moon, Niki, Lyla, Hina, Lynn, Sunny e outras presenças solo.</p><a href="personagens.html">Catalogar</a></article>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer id="contato">
         <p class="footer-chamada">Invoque-me quando a lanterna acender.</p>
-        <p class="footer-links">
-            <a href="#">Discord</a><span>|</span><a href="#">Instagram</a><span>|</span><a href="#">GitHub</a>
-        </p>
+        <p class="footer-links"><a href="#">Discord</a><span>|</span><a href="#">Instagram</a><span>|</span><a href="#">GitHub</a></p>
         <p>&copy; 2026 Jhonata. Os Contos do Caixão pertencem às sombras.</p>
     </footer>
-
     <script src="../js/main.js"></script>
     <script src="../js/cursor.js"></script>
     <script src="../js/protection.js"></script>
@@ -120,5 +128,7 @@
     <script src="../js/canvas-effects.js"></script>
     <script src="../js/data-loader.js"></script>
     <script src="../js/interactions.js"></script>
+    <script src="../js/page-flow.js"></script>
+    <script src="../js/mobile.js"></script>
 </body>
 </html>

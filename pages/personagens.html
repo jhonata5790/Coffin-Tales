@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/creation.css">
+    <link rel="stylesheet" href="../css/page-polish.css">
     <link rel="stylesheet" href="../css/personagens.css">
     <link rel="stylesheet" href="../css/effects.css">
     <link rel="stylesheet" href="../css/cursor.css">
@@ -17,6 +18,7 @@
     <link rel="stylesheet" href="../css/reading.css">
     <link rel="stylesheet" href="../css/companions.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/mobile.css">
 </head>
 <body class="page-creation page-reading" data-page="personagens" data-companion="lumi" data-creation="personagens">
     <canvas id="sangueEscuridaoCanvas" aria-hidden="true"></canvas>
@@ -36,7 +38,7 @@
         <nav class="menu" aria-label="Navegação principal">
             <a href="inicio.html">Início</a>
             <a href="#galeria">Galeria</a>
-            <a href="#notas">Notas</a>
+            <a href="#arquivo-vivo">Arquivo Vivo</a>
             <a href="dual-souls.html">Dual Souls</a>
             <a href="coracoes-do-outro-lado.html">Santa Luzia</a>
             <a href="lumi-sunny.html">Lumi & Sunny</a>
@@ -44,57 +46,105 @@
     </header>
 
     <main>
-        <section class="characters-hero secao-revelavel">
+        <section class="characters-hero secao-revelavel" id="topo">
+            <div class="characters-hero-bg" aria-hidden="true">
+                <span>Moon</span>
+                <span>Niki</span>
+                <span>Lyla</span>
+                <span>Hina</span>
+                <span>Lynn</span>
+                <span>Sunny</span>
+            </div>
+
             <div class="characters-hero-inner">
-                <p class="characters-kicker">ARQUIVO DE ALMAS / PERSONAGENS SOLOS</p>
+                <p class="characters-kicker">ALA DAS ALMAS / PERSONAGENS SOLOS</p>
                 <h1>Personagens</h1>
-                <p class="characters-description">Nem toda criação nasce como mundo inteiro. Algumas nascem como uma pessoa: um rosto, uma voz, uma dor, uma piada, um poder, uma pose ou uma cena que não sai da cabeça.</p>
+                <p class="characters-description">
+                    Nem toda criação nasce como um mundo inteiro. Algumas nascem como uma presença: um olhar, uma pose, uma dor, uma piada, uma luta ou uma cena que insiste em existir.
+                </p>
+
+                <div class="characters-status" aria-label="Resumo da página de personagens">
+                    <article>
+                        <strong id="totalCharacters">0</strong>
+                        <span>personagens no arquivo</span>
+                    </article>
+                    <article>
+                        <strong>Lumi</strong>
+                        <span>guia ativa nas criações</span>
+                    </article>
+                    <article>
+                        <strong>Sunny</strong>
+                        <span>personagem solo, irmã da Moon</span>
+                    </article>
+                </div>
+
                 <div class="characters-actions">
                     <a class="character-action" href="#galeria">Abrir galeria</a>
-                    <a class="character-action" href="#notas">Ver lógica do arquivo</a>
+                    <a class="character-action ghost" href="#arquivo-vivo">Como o arquivo funciona</a>
                 </div>
             </div>
         </section>
 
         <section class="characters-section secao-revelavel" id="galeria">
-            <p class="characters-kicker">CATÁLOGO DE PERSONAGENS</p>
-            <h2>As almas fora do caixão</h2>
-            <p class="characters-text">Aqui ficam Moon, Niki, Lyla, Hina, Lynn, Sunny e outras personagens solo ou marcantes. Algumas já têm história clara. Outras ainda são vultos esperando ficha, arte, sprite, modelo 3D ou página própria.</p>
+            <div class="characters-section-head">
+                <div>
+                    <p class="characters-kicker">CATÁLOGO DE PRESENÇAS</p>
+                    <h2>As almas fora do caixão</h2>
+                    <p class="characters-text">
+                        Aqui ficam Moon, Niki, Lyla, Hina, Lynn, Sunny e outras personagens solo ou marcantes. Algumas já têm história clara. Outras ainda são vultos esperando ficha, arte, sprite, modelo 3D ou página própria.
+                    </p>
+                </div>
+
+                <aside class="characters-lumi-note creation-card" data-companion-comment="Isso aqui é importante: eu sou a guia do site, mas Sunny aqui é a irmã da Moon, não a Sunny assistente.">
+                    <span>🔵 Nota da Lumi</span>
+                    <p>A Sunny desta galeria é personagem do arquivo, irmã da Moon. A Sunny assistente fica reservada para a página Lumi & Sunny.</p>
+                </aside>
+            </div>
 
             <div class="characters-panel">
                 <div class="characters-toolbar">
-                    <input class="character-search" id="characterSearch" type="search" placeholder="Buscar personagem, universo, tag..." aria-label="Buscar personagem">
+                    <label class="character-search-wrap" for="characterSearch">
+                        <span>Buscar alma</span>
+                        <input class="character-search" id="characterSearch" type="search" placeholder="Nome, universo, estado, tag..." aria-label="Buscar personagem">
+                    </label>
 
                     <div class="character-filters" aria-label="Filtros de personagens">
-                        <button class="character-filter active" type="button" data-filter="Todos">Todos</button>
-                        <button class="character-filter" type="button" data-filter="Personagem solo">Solo</button>
-                        <button class="character-filter" type="button" data-filter="Personagem de RPG">RPG</button>
-                        <button class="character-filter" type="button" data-filter="Companheira / persona do arquivo">Arquivo</button>
+                        <button class="character-filter active" type="button" data-filter="todos">Todos</button>
+                        <button class="character-filter" type="button" data-filter="solo">Solo</button>
+                        <button class="character-filter" type="button" data-filter="rpg">RPG</button>
+                        <button class="character-filter" type="button" data-filter="marcante">Marcantes</button>
+                        <button class="character-filter" type="button" data-filter="construcao">Em construção</button>
                     </div>
                 </div>
 
+                <div class="characters-counter" id="charactersCounter">Carregando gavetas do arquivo...</div>
                 <div class="characters-grid" id="charactersGrid" aria-live="polite"></div>
                 <p class="character-empty" id="characterEmpty">Nenhuma personagem encontrada nessa gaveta do caixão.</p>
             </div>
         </section>
 
-        <section class="characters-section alt secao-revelavel" id="notas">
+        <section class="characters-section alt secao-revelavel" id="arquivo-vivo">
             <p class="characters-kicker">LÓGICA DO ARQUIVO</p>
             <h2>Como essas fichas vão evoluir</h2>
-            <p class="characters-text">Essa página começa como galeria geral. Depois, cada personagem importante pode ganhar uma página própria com visual, história, personalidade, aparições, sprites, wallpapers, tokens e arquivos secretos.</p>
+            <p class="characters-text">
+                Essa página começa como uma galeria geral. Depois, cada personagem importante pode ganhar uma página própria com visual, história, personalidade, aparições, sprites, wallpapers, tokens e arquivos secretos.
+            </p>
 
             <div class="character-notes">
-                <article class="character-note creation-card" data-companion-comment="Essa parte é para o futuro: cada personagem pode virar uma relíquia própria.">
+                <article class="character-note creation-card" data-companion-comment="Cada personagem pode virar uma página própria quando tiver material suficiente.">
+                    <span class="note-number">01</span>
                     <h3>Fichas próprias</h3>
                     <p>Moon, Lyla, Hina, Lynn e outras podem ganhar páginas individuais quando o arquivo delas estiver maior.</p>
                 </article>
 
-                <article class="character-note creation-card" data-companion-comment="Sprites e modelos 3D podem entrar nessa organização sem bagunçar a página principal.">
+                <article class="character-note creation-card" data-companion-comment="Sprites e modelos 3D vão entrar nessa organização sem bagunçar a página principal.">
+                    <span class="note-number">02</span>
                     <h3>Artes e sprites</h3>
                     <p>A galeria pode receber imagens, tokens top-down, sprites chibi, visões frente/costas e modelos 3D no futuro.</p>
                 </article>
 
-                <article class="character-note creation-card" data-companion-comment="O banco de dados vai deixar essa página crescer sem precisar reescrever o HTML toda vez.">
+                <article class="character-note creation-card" data-companion-comment="O banco de dados vai fazer essa galeria crescer como um arquivo vivo de verdade.">
+                    <span class="note-number">03</span>
                     <h3>Banco futuro</h3>
                     <p>Hoje os dados vêm de JSON. Depois, a mesma estrutura pode ser ligada ao banco de dados do site.</p>
                 </article>
@@ -103,16 +153,20 @@
     </main>
 
     <div class="character-modal" id="characterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle">
-        <div class="character-modal-card">
+        <div class="character-modal-card" id="characterModalCard">
             <div class="character-modal-top">
                 <div>
+                    <span class="character-modal-label" id="characterModalLabel">Ficha</span>
                     <h3 id="characterModalTitle">Personagem</h3>
                     <p class="character-modal-meta" id="characterModalMeta">Arquivo pessoal</p>
                 </div>
                 <button class="character-modal-close" id="characterModalClose" type="button" aria-label="Fechar ficha">×</button>
             </div>
 
+            <p class="character-modal-quote" id="characterModalQuote">“Ficha em catalogação.”</p>
             <p class="character-modal-body" id="characterModalBody">Ficha em catalogação.</p>
+
+            <div class="character-modal-extra" id="characterModalExtra"></div>
             <div class="character-modal-tags" id="characterModalTags"></div>
         </div>
     </div>
@@ -130,7 +184,9 @@
     <script src="../js/reveal.js"></script>
     <script src="../js/canvas-effects.js"></script>
     <script src="../js/interactions.js"></script>
+    <script src="../js/page-flow.js"></script>
     <script src="../js/personagens.js"></script>
     <script src="../js/companions.js"></script>
+    <script src="../js/mobile.js"></script>
 </body>
 </html>
