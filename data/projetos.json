@@ -1,0 +1,22 @@
+{
+  "projetos": [
+    {
+      "id": "dual-souls",
+      "titulo": "Dual Souls",
+      "tipo": "Jogo / Universo",
+      "status": "Em desenvolvimento"
+    },
+    {
+      "id": "coracoes-do-outro-lado",
+      "titulo": "Corações do Outro Lado",
+      "tipo": "Campanha de RPG",
+      "status": "Ativo"
+    },
+    {
+      "id": "forja-narrativa",
+      "titulo": "Forja Narrativa",
+      "tipo": "Marca / Serviço criativo",
+      "status": "Em construção"
+    }
+  ]
+}

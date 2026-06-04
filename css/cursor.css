@@ -1,0 +1,68 @@
+@media (hover: hover) and (pointer: fine) {
+    body, a, button, .card, .painel-aliada { cursor: none; }
+
+    .cursor-caixao {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        z-index: 9999;
+        pointer-events: none;
+        border: 1px solid rgba(211, 47, 47, 0.82);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: screen;
+        box-shadow: 0 0 12px rgba(211, 47, 47, 0.45), inset 0 0 10px rgba(211, 47, 47, 0.18);
+        transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+    }
+
+    .cursor-caixao::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        background: var(--sangue-vivo);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 10px rgba(255, 48, 48, 0.95);
+    }
+
+    .cursor-caixao::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2px;
+        height: 22px;
+        background: linear-gradient(180deg, transparent, rgba(211, 47, 47, 0.9), transparent);
+        transform: translate(-50%, -50%);
+        opacity: 0.75;
+    }
+
+    .cursor-caixao.interativo {
+        width: 48px;
+        height: 48px;
+        border-color: rgba(255, 255, 255, 0.9);
+        background: rgba(211, 47, 47, 0.08);
+        box-shadow: 0 0 18px rgba(255, 48, 48, 0.9), inset 0 0 16px rgba(211, 47, 47, 0.25);
+    }
+
+    .cursor-rastro {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 9px;
+        height: 9px;
+        z-index: 9998;
+        pointer-events: none;
+        border-radius: 50%;
+        background: rgba(211, 47, 47, 0.55);
+        transform: translate(-50%, -50%);
+        filter: blur(1px);
+        box-shadow: 0 0 12px rgba(211, 47, 47, 0.6);
+        transition: opacity 0.16s ease;
+    }
+}

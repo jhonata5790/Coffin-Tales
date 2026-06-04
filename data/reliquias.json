@@ -1,0 +1,28 @@
+{
+  "reliquias": [
+    {
+      "id": "rpg",
+      "titulo": "RPG",
+      "icone": "🎲",
+      "descricao": "Campanhas, sistemas, cenários sombrios e aventuras criadas para mesas cheias de tensão, escolhas e memória."
+    },
+    {
+      "id": "jogos",
+      "titulo": "Jogos",
+      "icone": "🎮",
+      "descricao": "Projetos interativos, protótipos e mundos jogáveis, incluindo experimentos de Unity e ideias como Dual Souls."
+    },
+    {
+      "id": "historias",
+      "titulo": "Histórias",
+      "icone": "📖",
+      "descricao": "Contos, lendas, cenas e narrativas que rastejam pelas sombras até encontrarem uma forma definitiva."
+    },
+    {
+      "id": "personagens",
+      "titulo": "Personagens",
+      "icone": "💀",
+      "descricao": "Fichas, artes, traumas, poderes e almas criadas para parecerem vivas."
+    }
+  ]
+}

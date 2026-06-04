@@ -1,0 +1,82 @@
+.menu-caixao-contexto {
+    position: fixed;
+    z-index: 10000;
+    min-width: 230px;
+    padding: 10px;
+    border: 1px solid rgba(211, 47, 47, 0.58);
+    border-radius: 6px;
+    background: radial-gradient(circle at top left, rgba(211, 47, 47, 0.16), transparent 12rem), linear-gradient(180deg, rgba(18, 18, 18, 0.98), rgba(4, 4, 4, 0.98));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72), 0 0 24px rgba(211, 47, 47, 0.24), inset 0 0 18px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.menu-caixao-contexto.ativo {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.menu-caixao-contexto::before {
+    content: "⚰ CONTOS DO CAIXÃO";
+    display: block;
+    padding: 7px 9px 9px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(211, 47, 47, 0.25);
+    color: var(--sangue);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(211, 47, 47, 0.45);
+}
+
+.menu-caixao-item {
+    width: 100%;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--texto-fraco);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.92rem;
+    text-align: left;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.menu-caixao-item:hover {
+    background: rgba(211, 47, 47, 0.12);
+    color: #ffffff;
+    transform: translateX(3px);
+    text-shadow: 0 0 8px rgba(211, 47, 47, 0.38);
+}
+
+.aviso-caixao {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 10001;
+    max-width: min(520px, calc(100vw - 32px));
+    padding: 13px 18px;
+    border: 1px solid rgba(211, 47, 47, 0.45);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(8, 8, 8, 0.95), rgba(30, 6, 6, 0.95), rgba(8, 8, 8, 0.95));
+    color: #dcdcdc;
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(211, 47, 47, 0.25);
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.aviso-caixao.ativo {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

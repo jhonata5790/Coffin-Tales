@@ -1,0 +1,9 @@
+Coloque aqui os sprites PNG transparentes da Lumi com estes nomes exatos:
+
+lumi_idle.png
+lumi_fly_01.png
+lumi_fly_02.png
+lumi_fly_03.png
+lumi_hang_one_point.png
+lumi_hang_two_hands.png
+lumi_sitting.png

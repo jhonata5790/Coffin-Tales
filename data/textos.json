@@ -1,0 +1,16 @@
+[
+    {
+        "slug": "sobre-jhonata",
+        "title": "Sobre Jhonata",
+        "type": "perfil",
+        "source": "markdown/sobre-jhonata.md",
+        "allow_selection": true
+    },
+    {
+        "slug": "dual-souls",
+        "title": "Dual Souls",
+        "type": "projeto",
+        "source": "markdown/dual-souls.md",
+        "allow_selection": true
+    }
+]

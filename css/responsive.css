@@ -1,0 +1,50 @@
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dupla-transmissao { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+    .cabecalho { align-items: center; }
+    .logo { font-size: 1.1rem; letter-spacing: 1px; }
+    .menu-botao { display: block; }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.7rem 5% 1rem;
+        background: rgba(5, 5, 5, 0.98);
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .menu.ativo { display: flex; }
+    .menu a { padding: 0.95rem 0; border-bottom: 1px solid #131313; text-align: center; }
+
+    .hero, .reliquias-container, .destaque, .transmissao-hero, .dupla-transmissao, .terminal-transmissao { padding: 72px 6%; }
+    .manifesto { font-size: 1rem; padding: 18px; }
+    .texto-autor p, .destaque p, .subtitulo { font-size: 1rem; }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+    .hero { min-height: 520px; }
+    .card, .painel-aliada { min-height: auto; padding: 28px 20px; }
+}
+
+@media (max-width: 720px) {
+    .capa-conteudo {
+        padding: 34px 22px;
+    }
+
+    .botao-entrada {
+        width: 100%;
+        max-width: 340px;
+        font-size: 0.76rem;
+        letter-spacing: 1.4px;
+    }
+}

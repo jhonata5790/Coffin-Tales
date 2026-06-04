@@ -1,0 +1,32 @@
+::selection {
+    background: rgba(160, 20, 20, 0.58);
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 40, 40, 0.55);
+}
+
+::-moz-selection {
+    background: rgba(160, 20, 20, 0.58);
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 40, 40, 0.55);
+}
+
+body.page-reading,
+body.page-free {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+
+body.page-protected {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+body.page-reading input,
+body.page-reading textarea,
+body.page-free input,
+body.page-free textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}

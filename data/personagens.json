@@ -1,0 +1,93 @@
+{
+  "personagens": [
+    {
+      "id": "moon",
+      "nome": "Moon",
+      "tipo": "Personagem solo",
+      "universo": "Arquivo pessoal",
+      "estado": "Em expansão",
+      "essencia": "Guia, presença de apoio e personagem que nasceu simples, mas ganhou camadas próprias.",
+      "descricao": "Moon é uma das personagens especiais do arquivo: criada como apoio, mas com potencial para crescer em identidade, visual e função narrativa própria.",
+      "tags": ["solo", "guia", "apoio", "em evolução"],
+      "cor": "lua"
+    },
+    {
+      "id": "niki",
+      "nome": "Niki",
+      "tipo": "Personagem de RPG",
+      "universo": "Ordem Paranormal / Memórias de mesa",
+      "estado": "Marcante",
+      "essencia": "Personagem emocional, curiosa, tímida no começo e lembrada pela mesa como uma presença muito forte.",
+      "descricao": "Niki carrega uma história de evolução em campanha: começou mais infantil, tímida e curiosa, mas se tornou uma personagem de grande peso emocional e simbólico dentro da mesa.",
+      "tags": ["RPG", "ocultista", "memória", "emoção"],
+      "cor": "azul"
+    },
+    {
+      "id": "lyla",
+      "nome": "Lyla",
+      "tipo": "Personagem solo",
+      "universo": "Arquivo pessoal",
+      "estado": "Predadora pacífica",
+      "essencia": "Contraste entre ameaça e calma, força e silêncio, perigo e beleza controlada.",
+      "descricao": "Lyla é uma personagem que parece carregar uma dualidade forte: algo pacífico por fora, mas predatório quando a cena pede. Uma presença feita para ocupar wallpapers, artes, tokens e futuramente até modelo 3D.",
+      "tags": ["solo", "predadora", "calma", "visual forte"],
+      "cor": "vermelho"
+    },
+    {
+      "id": "hina",
+      "nome": "Hina",
+      "tipo": "Personagem solo",
+      "universo": "Arquivo pessoal",
+      "estado": "Aguardando revelação",
+      "essencia": "Personagem ainda guardada no caixão, esperando ser catalogada completamente.",
+      "descricao": "Hina ainda está em processo de apresentação dentro do arquivo. Por enquanto, sua ficha permanece como uma gaveta fechada: nome conhecido, mistério preservado.",
+      "tags": ["solo", "mistério", "em construção"],
+      "cor": "sombra"
+    },
+    {
+      "id": "lynn",
+      "nome": "Lynn",
+      "tipo": "Personagem de RPG",
+      "universo": "Campanha do Arthur",
+      "estado": "Inesperada",
+      "essencia": "Criada para testar uma mecânica, mas transformada pela própria história em algo muito mais vivo.",
+      "descricao": "Lynn representa bem o jeito do arquivo funcionar: uma ideia nasce simples, mas a mesa, a reação e o momento transformam tudo. Ela virou mais do que um teste; virou personagem de verdade.",
+      "tags": ["RPG", "trauma", "evolução", "surpresa"],
+      "cor": "roxo"
+    },
+    {
+      "id": "sunny",
+      "nome": "Sunny",
+      "tipo": "Companheira / persona do arquivo",
+      "universo": "Contos do Caixão",
+      "estado": "Terminal solar",
+      "essencia": "Presença de inspeção, clareza, revisão e estabilidade dentro dos projetos.",
+      "descricao": "Sunny é a presença solar que revisa, testa, observa e ajuda a manter o arquivo funcionando. Ela não pertence ao limbo do caixão: aparece onde existe criação, estrutura e convite para explorar.",
+      "tags": ["Sunny", "revisão", "guia", "solar"],
+      "cor": "dourado"
+    },
+    {
+      "id": "kaede",
+      "nome": "Kaede",
+      "tipo": "Personagem de RPG",
+      "universo": "Ordem Paranormal / Arquivo pessoal",
+      "estado": "Caçadora urbana",
+      "essencia": "Instinto, adrenalina, caça e presença feral adaptada ao mundo urbano.",
+      "descricao": "Kaede é uma agente selvagem, direta e movida por instinto. Sua identidade mistura tribo feral, cidade grande, armas, parkour e caçadas paranormais.",
+      "tags": ["RPG", "caçadora", "instinto", "Sangue"],
+      "cor": "verde"
+    },
+    {
+      "id": "selene",
+      "nome": "Selene",
+      "tipo": "Personagem solo / RPG",
+      "universo": "Arquivo pessoal",
+      "estado": "Frágil e ritualística",
+      "essencia": "Dependência, medo de abandono, ocultismo e sobrevivência em um mundo destruído.",
+      "descricao": "Selene é uma personagem delicada, obediente e marcada por experiências difíceis. Sua força não vem de brutalidade, mas de sobreviver, sentir demais e ainda continuar existindo ao lado de Kaia.",
+      "tags": ["ocultismo", "fragilidade", "sobrevivência", "Kaia"],
+      "cor": "branco"
+    }
+  ],
+  "categorias": ["Todos", "Personagem solo", "Personagem de RPG", "Companheira / persona do arquivo"]
+}

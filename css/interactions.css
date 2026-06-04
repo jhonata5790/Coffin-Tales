@@ -1,0 +1,372 @@
+/* interactions.css — v0.5 Caixão Vivo */
+
+:root {
+    --sangue-transparente: rgba(211, 47, 47, 0.12);
+    --sangue-nevoa: rgba(255, 48, 48, 0.22);
+}
+
+.profundidade-caixao {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    z-index: 60;
+    width: 4px;
+    height: min(320px, 42vh);
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.profundidade-caixao::before {
+    content: "PROFUNDIDADE";
+    position: absolute;
+    left: 14px;
+    top: -6px;
+    writing-mode: vertical-rl;
+    color: rgba(211, 47, 47, 0.55);
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+}
+
+.profundidade-caixao-barra {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, var(--sangue-vivo), var(--sangue), var(--sangue-morto));
+    box-shadow: 0 0 18px rgba(211, 47, 47, 0.8);
+    transition: height 0.12s linear;
+}
+
+.mesa-viva {
+    padding: 42px 5% 70px;
+    border-bottom: 1px solid var(--borda);
+    background:
+        radial-gradient(circle at 20% 0%, rgba(211, 47, 47, 0.09), transparent 20rem),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(10, 0, 0, 0.12));
+}
+
+.mesa-viva-painel {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.terminal-caixao,
+.controles-caixao {
+    border: 1px solid rgba(211, 47, 47, 0.22);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent),
+        rgba(5, 5, 5, 0.76);
+    box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.72), 0 18px 45px rgba(0, 0, 0, 0.32);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.terminal-caixao::before,
+.controles-caixao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent, rgba(211, 47, 47, 0.055), transparent);
+    transform: translateX(-110%);
+    animation: varreduraCaixao 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.terminal-caixao h2,
+.controles-caixao h2 {
+    color: var(--sangue);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.terminal-texto {
+    min-height: 92px;
+    margin-top: 18px;
+    padding: 18px;
+    border-left: 3px solid var(--sangue-escuro);
+    background: rgba(0, 0, 0, 0.38);
+    color: var(--texto-fraco);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.terminal-texto::after {
+    content: "▌";
+    color: var(--sangue-vivo);
+    animation: piscarCursor 0.85s steps(2) infinite;
+}
+
+.botoes-caixao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.botao-ritual {
+    padding: 12px 15px;
+    border: 1px solid rgba(211, 47, 47, 0.42);
+    border-radius: 999px;
+    color: var(--texto);
+    background: rgba(211, 47, 47, 0.07);
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.8px;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-ritual:hover,
+.botao-ritual:focus-visible {
+    transform: translateY(-3px);
+    background: rgba(211, 47, 47, 0.16);
+    border-color: rgba(255, 48, 48, 0.72);
+    box-shadow: 0 0 22px rgba(211, 47, 47, 0.24);
+    outline: none;
+}
+
+.status-arquivo {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--texto-fraco);
+}
+
+.status-item strong {
+    color: var(--sangue);
+    text-shadow: 0 0 10px rgba(211, 47, 47, 0.28);
+}
+
+.card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.card:focus-visible {
+    outline: 2px solid rgba(255, 48, 48, 0.85);
+    outline-offset: 4px;
+}
+
+.card::after {
+    content: "CLIQUE PARA ABRIR";
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    z-index: 1;
+    color: rgba(211, 47, 47, 0.48);
+    font-size: 0.62rem;
+    letter-spacing: 1.8px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.card:hover::after,
+.card:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.menu a.ativo {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(211, 47, 47, 0.7);
+}
+
+.menu a.ativo::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 4px;
+    background: linear-gradient(90deg, transparent, var(--sangue), transparent);
+}
+
+.sussurro-flutuante {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 65;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(211, 47, 47, 0.58);
+    border-radius: 50%;
+    color: var(--texto);
+    background: radial-gradient(circle, rgba(211, 47, 47, 0.18), rgba(0, 0, 0, 0.88));
+    box-shadow: 0 0 24px rgba(211, 47, 47, 0.28), inset 0 0 18px rgba(0, 0, 0, 0.72);
+    font-size: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sussurro-flutuante:hover,
+.sussurro-flutuante:focus-visible {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 32px rgba(255, 48, 48, 0.4), inset 0 0 20px rgba(0, 0, 0, 0.72);
+    outline: none;
+}
+
+.modal-reliquia {
+    position: fixed;
+    inset: 0;
+    z-index: 10002;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.modal-reliquia.ativo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-reliquia-caixa {
+    width: min(680px, 100%);
+    border: 1px solid rgba(211, 47, 47, 0.48);
+    background:
+        radial-gradient(circle at top, rgba(211, 47, 47, 0.16), transparent 18rem),
+        linear-gradient(180deg, rgba(16, 16, 16, 0.98), rgba(2, 2, 2, 0.98));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 34px rgba(211, 47, 47, 0.24);
+    padding: clamp(24px, 5vw, 42px);
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.22s ease;
+    position: relative;
+}
+
+.modal-reliquia.ativo .modal-reliquia-caixa {
+    transform: translateY(0) scale(1);
+}
+
+.modal-reliquia-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(211, 47, 47, 0.35);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--texto-fraco);
+    font-size: 1.2rem;
+}
+
+.modal-reliquia-fechar:hover,
+.modal-reliquia-fechar:focus-visible {
+    color: #fff;
+    border-color: var(--sangue);
+    outline: none;
+}
+
+.modal-icone {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(211, 47, 47, 0.45));
+}
+
+.modal-reliquia h2 {
+    color: var(--sangue);
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.05;
+    margin-bottom: 14px;
+}
+
+.modal-reliquia p {
+    color: var(--texto-fraco);
+    margin: 12px 0;
+}
+
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.modal-tags span {
+    border: 1px solid rgba(211, 47, 47, 0.25);
+    border-radius: 999px;
+    padding: 6px 10px;
+    color: rgba(255, 255, 255, 0.72);
+    background: rgba(211, 47, 47, 0.06);
+    font-size: 0.8rem;
+}
+
+.gota-sangue-click {
+    position: fixed;
+    z-index: 9997;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(211, 47, 47, 0.55);
+    box-shadow: 0 0 18px rgba(211, 47, 47, 0.68);
+    transform: translate(-50%, -50%) scale(0.35);
+    animation: gotaSangueClick 0.75s ease-out forwards;
+}
+
+body.caixao-pulsando .hero,
+body.caixao-pulsando .destaque,
+body.caixao-pulsando .card {
+    animation: pulsoEstrutural 0.86s ease-in-out 1;
+}
+
+.capa-conteudo.capa-abrindo {
+    animation: aberturaDoCaixao 0.7s ease-in-out forwards;
+}
+
+@keyframes varreduraCaixao {
+    0%, 72%, 100% { transform: translateX(-110%); }
+    86% { transform: translateX(110%); }
+}
+
+@keyframes piscarCursor {
+    0%, 45% { opacity: 1; }
+    46%, 100% { opacity: 0; }
+}
+
+@keyframes gotaSangueClick {
+    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.35); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(4.4); }
+}
+
+@keyframes pulsoEstrutural {
+    0%, 100% { filter: brightness(1); }
+    45% { filter: brightness(1.25) saturate(1.15); }
+}
+
+@keyframes aberturaDoCaixao {
+    0% { transform: scale(1); filter: brightness(1); }
+    55% { transform: scale(1.025); filter: brightness(1.4); }
+    100% { transform: scale(0.985); filter: brightness(0.45); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+    .mesa-viva-painel { grid-template-columns: 1fr; }
+    .profundidade-caixao { display: none; }
+}
+
+@media (max-width: 520px) {
+    .botoes-caixao { flex-direction: column; }
+    .botao-ritual { width: 100%; justify-content: center; }
+    .sussurro-flutuante { right: 16px; bottom: 16px; }
+}

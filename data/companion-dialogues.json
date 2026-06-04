@@ -1,0 +1,57 @@
+{
+  "lumi": {
+    "entrada": [
+      "Arquivo de criação carregado. Essa relíquia já saiu do limbo.",
+      "Chegamos em uma criação do Jhonata. Aqui o caixão para de ameaçar e começa a mostrar.",
+      "Galeria de personagens aberta. Algumas dessas almas já têm forma; outras ainda estão acordando."
+    ],
+    "clique": [
+      "Eu fico por aqui, observando as pastas respirarem.",
+      "Nem toda ideia nasce pronta. Algumas precisam ser puxadas do escuro aos poucos.",
+      "Essa página tem estrutura. Dá para explorar sem medo."
+    ],
+    "scroll": [
+      "Descendo mais fundo na criação.",
+      "Camada nova detectada. Continue explorando.",
+      "Essa relíquia tem mais coisa do que parece."
+    ],
+    "card": [
+      "Esse ponto parece importante. Eu abriria com cuidado.",
+      "Relíquia identificada. Vale investigar.",
+      "Essa personagem tem cheiro de história guardada.",
+      "Ficha detectada. Algumas almas crescem quando alguém olha de perto."
+    ],
+    "parado": [
+      "Pausa detectada. Às vezes o arquivo também precisa respirar.",
+      "Eu posso esperar. Criações boas não precisam correr.",
+      "Silêncio confortável. Bem melhor que o limbo do caixão."
+    ]
+  },
+  "sunny": {
+    "entrada": [
+      "Página verificada. Condições de exploração aceitáveis.",
+      "Inspeção inicial concluída. Nenhum colapso visual detectado.",
+      "Rota estável. Pode prosseguir."
+    ],
+    "clique": [
+      "Anotado. Continuo monitorando.",
+      "Interação registrada com sucesso.",
+      "Se aparecer bug, eu vejo primeiro."
+    ],
+    "scroll": [
+      "Profundidade atualizada.",
+      "Nova seção analisada.",
+      "Fluxo de leitura continua estável."
+    ],
+    "card": [
+      "Elemento interativo detectado.",
+      "Esse item possui relevância estrutural.",
+      "Sugestão: observar antes de abrir."
+    ],
+    "parado": [
+      "Sem movimento por alguns segundos. Continuo em prontidão.",
+      "Modo vigília ativado.",
+      "A página está quieta. Quietude também é dado."
+    ]
+  }
+}

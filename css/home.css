@@ -1,0 +1,80 @@
+.hero,
+.reliquias-container,
+.destaque {
+    padding: 88px 5%;
+    border-bottom: 1px solid var(--borda);
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(211, 47, 47, 0.10), transparent 28rem), radial-gradient(circle at bottom, rgba(211, 47, 47, 0.04), transparent 24rem);
+}
+
+.hero h1,
+.reliquias-container h2,
+.destaque h2 {
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    max-width: 980px;
+    margin-bottom: 24px;
+    color: var(--sangue);
+    font-size: clamp(2.35rem, 8vw, 5.3rem);
+    text-transform: uppercase;
+    text-shadow: 0 0 22px rgba(211, 47, 47, 0.22);
+}
+
+.manifesto {
+    max-width: 780px;
+    margin: 22px auto 30px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--sangue);
+    background: rgba(211, 47, 47, 0.055);
+    color: #bdbdbd;
+    font-size: 1.12rem;
+    font-style: italic;
+    text-align: left;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.texto-autor { max-width: 840px; }
+.texto-autor p,
+.destaque p {
+    margin: 14px auto;
+    color: var(--texto-fraco);
+    font-size: 1.08rem;
+}
+.texto-autor strong {
+    color: var(--texto);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.13);
+}
+
+.reliquias-container,
+.destaque { text-align: center; }
+.reliquias-container h2,
+.destaque h2 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.destaque {
+    background: linear-gradient(90deg, transparent, rgba(211, 47, 47, 0.08), transparent), #050505;
+}
+
+.destaque p { max-width: 780px; }
